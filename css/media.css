@@ -1,0 +1,86 @@
+:root{
+    --door-bg-color:#60402C;
+    --body-bg-color:#808080;
+}
+*,
+*::before,
+*::after{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    transition: all .5s linear;
+    -webkit-transition: all .5s linear;
+    -moz-transition: all .5s linear;
+    -ms-transition: all .5s linear;
+    -o-transition: all .5s linear;
+}
+
+
+body{
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--body-bg-color);
+}
+
+.container{
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 3vw;
+}
+
+.double-door__wrapper{
+    background-color: var(--door-bg-color);
+    border: 6px solid var(--door-bg-color);
+    width: 700px;
+    height: 600px;
+    perspective: 1500px;
+    background-image: url(/images/card.jpeg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    position: relative;
+    cursor: pointer;
+
+}
+
+.left-door,
+.right-door{
+    width: 50%;
+    height: 100%;
+    background-color: var(--door-bg-color);
+    position: absolute;
+}
+
+.left-door{
+    border-right:2px solid #000 ;
+    top: 0;
+    left: 0;
+    transform-origin: left;
+}
+
+.right-door{
+    border-left:2px solid #000 ;
+    top: 0;
+    right: 0;
+    transform-origin: right;
+}
+
+.double-door__wrapper:hover .left-door{
+    transform: rotateY(-140deg);
+    -webkit-transform: rotateY(-140deg);
+    -moz-transform: rotateY(-140deg);
+    -ms-transform: rotateY(-140deg);
+    -o-transform: rotateY(-140deg);
+  
+}
+
+.double-door__wrapper:hover .right-door{
+    transform: rotateY(140deg);
+    -webkit-transform: rotateY(140deg);
+    -moz-transform: rotateY(140deg);
+    -ms-transform: rotateY(140deg);
+    -o-transform: rotateY(140deg);
+ 
+}
